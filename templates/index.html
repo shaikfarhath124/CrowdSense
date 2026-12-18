@@ -1,0 +1,1207 @@
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CrowdSense Dashboard</title>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+* {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f4f5fb;
+    color: #25304a;
+    line-height: 1.7;
+}
+
+/* HEADER */
+
+header {
+    background: linear-gradient(120deg, #17143b, #353078, #6155b9);
+    color: white;
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 5px 20px rgba(35, 30, 90, 0.2);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+header h2 {
+    margin: 0;
+    font-size: 27px;
+    letter-spacing: 1px;
+}
+
+header span {
+    color: #c7b9ff;
+}
+
+#clock {
+    color: #e2ddff;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    max-width: 1300px;
+    margin: 38px auto;
+    padding: 0 25px;
+}
+
+.welcome {
+    margin-bottom: 32px;
+    padding: 28px 30px;
+    background: linear-gradient(120deg, #ffffff, #eeecff);
+    border-radius: 18px;
+    border-left: 6px solid #6758c9;
+    box-shadow: 0 5px 20px rgba(40, 35, 100, 0.05);
+}
+
+.welcome h1 {
+    color: #27235d;
+    font-size: 32px;
+    margin: 0 0 8px;
+}
+
+.welcome p {
+    color: #68718b;
+    margin: 0;
+}
+
+/* STATISTICS */
+
+.stats-container {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: white;
+    padding: 24px 19px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(40, 35, 100, 0.06);
+    border-top: 4px solid #7061d3;
+    transition: 0.3s ease;
+    min-width: 0;
+}
+
+.stat-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(70, 55, 150, 0.13);
+}
+
+.stat-card h3 {
+    color: #7b8196;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 0 0 12px;
+}
+
+.stat-card p {
+    color: #302b70;
+    font-size: 27px;
+    font-weight: 700;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* DASHBOARD */
+
+.dashboard {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+/* CARDS */
+
+.card,
+.history-card,
+.chart-card {
+    background: white;
+    padding: 28px;
+    border-radius: 17px;
+    box-shadow: 0 5px 22px rgba(40, 35, 100, 0.06);
+    transition: 0.3s ease;
+}
+
+.card:hover {
+    box-shadow: 0 9px 27px rgba(40, 35, 100, 0.1);
+}
+
+.card h2 {
+    color: #302b70;
+    margin-top: 0;
+    font-size: 22px;
+}
+
+.card p {
+    color: #707890;
+}
+
+/* FORM */
+
+label {
+    display: block;
+    margin-top: 18px;
+    font-weight: 600;
+    color: #3c4260;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 14px;
+    margin-top: 8px;
+    border: 1px solid #d9d9eb;
+    border-radius: 10px;
+    font-size: 15px;
+    background: #fafaff;
+    color: #30334f;
+    transition: 0.2s;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #7061d3;
+    box-shadow: 0 0 0 3px rgba(112, 97, 211, 0.13);
+    background: white;
+}
+
+/* BUTTONS */
+
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 25px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(120deg, #6254c5, #40378e);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px rgba(80, 65, 180, 0.25);
+}
+
+.download-btn {
+    display: inline-block;
+    padding: 12px 20px;
+    margin: 15px 0;
+    background: #6254c5;
+    color: white;
+    text-decoration: none;
+    border-radius: 9px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.download-btn:hover {
+    background: #40378e;
+}
+
+/* PREDICTION RESULT */
+
+.result {
+    margin-top: 25px;
+    text-align: center;
+    background: linear-gradient(135deg, #f0efff, #f8f7ff);
+    padding: 30px;
+    border-radius: 15px;
+    border: 1px solid #e5e1ff;
+}
+
+.passengers {
+    font-size: 48px;
+    font-weight: 800;
+    color: #6254c5;
+    margin: 8px 0;
+}
+
+.level {
+    display: inline-block;
+    padding: 9px 23px;
+    border-radius: 25px;
+    font-weight: 700;
+}
+
+.low {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.moderate {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.high {
+    background: #fed7aa;
+    color: #9a3412;
+}
+
+.very-high {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.error {
+    background: #fee2e2;
+    color: #991b1b;
+    padding: 13px;
+    border-radius: 9px;
+    margin-top: 15px;
+}
+.recommendation {
+    margin-top: 20px;
+    padding: 15px;
+    background: #ffffff;
+    border-left: 5px solid #7061d3;
+    border-radius: 10px;
+    color: #40378e;
+    font-weight: 600;
+    text-align: left;
+}
+/* HISTORY AND GRAPH */
+
+.history-card,
+.chart-card {
+    margin-top: 28px;
+    overflow-x: auto;
+}
+
+.chart-container {
+    position: relative;
+    width: 100%;
+    height: 350px;
+}
+
+/* TABLES */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    min-width: 600px;
+    background: white;
+}
+
+th {
+    background: #eeedff;
+    color: #302b70;
+    font-weight: 700;
+}
+
+th,
+td {
+    padding: 15px 13px;
+    border-bottom: 1px solid #e8e8f2;
+}
+
+tr:hover {
+    background: #f7f6ff;
+}
+
+.table-level {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* MAP */
+
+#crowd-map {
+    height: 420px;
+    width: 100%;
+    border-radius: 12px;
+    z-index: 1;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #d9d5ff;
+    margin-top: 35px;
+    background: linear-gradient(120deg, #17143b, #353078);
+}
+
+footer p {
+    color: #bcb5ed;
+}
+
+/* TABLET */
+
+@media(max-width: 1000px) {
+    .stats-container {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .container {
+        max-width: 95%;
+    }
+}
+
+/* MOBILE */
+
+@media(max-width: 700px) {
+    .stats-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        padding: 18px 20px;
+    }
+
+    header h2 {
+        font-size: 22px;
+    }
+
+    .container {
+        margin-top: 22px;
+        padding: 0 14px;
+    }
+
+    .welcome {
+        padding: 22px;
+    }
+
+    .welcome h1 {
+        font-size: 24px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .card h2 {
+        font-size: 20px;
+    }
+
+    .stat-card {
+        padding: 18px 14px;
+    }
+
+    .stat-card p {
+        font-size: 23px;
+    }
+
+    .chart-container {
+        height: 280px;
+    }
+
+    #crowd-map {
+        height: 320px;
+    }
+}
+
+/* SMALL MOBILE */
+
+@media(max-width: 380px) {
+    .stats-container {
+        grid-template-columns: 1fr;
+    }
+
+    #clock {
+        font-size: 11px;
+    }
+}
+
+/* NAVIGATION MENU */
+
+.navigation {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.navigation a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.navigation a:hover {
+    color: #c7b9ff;
+}
+
+@media(max-width: 900px) {
+    header {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .navigation {
+        flex-wrap: wrap;
+        gap: 14px;
+    }
+}
+
+.prediction-result-card {
+    text-align: center;
+    border-top: 5px solid #7061d3;
+}
+
+.result-label {
+    color: #51469e;
+    font-weight: 600;
+    margin-top: 20px;
+}
+
+.prediction-result-card .passengers {
+    font-size: 48px;
+    font-weight: 800;
+    color: #6555c0;
+    margin: 12px 0;
+}
+
+.prediction-result-card .level {
+    display: inline-block;
+    padding: 10px 25px;
+    border-radius: 25px;
+    font-weight: 700;
+    margin: 10px;
+}
+
+.prediction-note {
+    color: #777;
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+.empty-result {
+    background: #f5f3ff;
+    padding: 20px;
+    border-radius: 12px;
+    color: #51469e;
+}
+
+
+</style>
+
+
+<link rel="stylesheet"
+href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+crossorigin=""/>
+
+
+</head>
+
+<body>
+
+
+<header>
+    <h2>🚍 Crowd<span>Sense</span></h2>
+
+    <nav class="navigation">
+        <a href="#home">Home</a>
+        <a href="#prediction">Prediction</a>
+        <a href="#map-section">Map</a>
+        <a href="#feedback">Feedback</a>
+        <a href="#history">History</a>
+    </nav>
+
+    <div id="clock"></div>
+</header>
+
+
+<div class="container">
+
+    <div class="welcome" id="home">
+        <h1>Smart Crowd Prediction Dashboard</h1>
+
+        <p>
+            Predict public transport passenger crowd levels
+            using Machine Learning.
+        </p>
+
+        </div>
+
+    <!-- Dashboard Summary Cards -->
+
+    <div class="stats-container">
+
+        <div class="stat-card">
+            <h3>Total Predictions</h3>
+            <p>{{ stats.total_predictions }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Latest Passengers</h3>
+            <p>{{ stats.latest_passengers }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Latest Crowd Level</h3>
+            <p style="font-size: 22px;">
+                {{ stats.latest_crowd }}
+            </p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Available Bus Stops</h3>
+            <p>{{ stats.total_stops }}</p>
+        </div>
+        <div class="stat-card">
+    <h3>Total Feedback Reports</h3>
+    <p>{{ stats.total_feedback }}</p>
+</div>
+
+    </div>
+
+    <div class="dashboard">
+
+
+        <!-- Prediction Form -->
+
+        <div class="card" id="prediction">
+
+            <h2>Predict Crowd</h2>
+
+            <form action="/predict" method="POST">
+
+                <label>Bus Stop Name</label>
+
+<select name="stop_name" required>
+    <option value="">Select Bus Stop</option>
+
+    {% for stop in bus_stops %}
+        <option value="{{ stop }}"
+            {% if selected_stop == stop %}selected{% endif %}>
+            {{ stop }}
+        </option>
+    {% endfor %}
+
+</select>
+                
+
+                <label>Select Day</label>
+
+                <select name="day" required>
+
+                    <option value="">Choose day</option>
+
+                    <option value="Monday">Monday</option>
+                    <option value="Tuesday">Tuesday</option>
+                    <option value="Wednesday">Wednesday</option>
+                    <option value="Thursday">Thursday</option>
+                    <option value="Friday">Friday</option>
+                    <option value="Saturday">Saturday</option>
+                    <option value="Sunday">Sunday</option>
+
+                </select>
+
+                <label>Time (0–23 hours)</label>
+
+                <input
+                    type="number"
+                    name="time"
+                    min="0"
+                    max="23"
+                    placeholder="Example: 10"
+                    required
+                >
+
+                <button type="submit">
+                    Predict Crowd
+                </button>
+
+            </form>
+
+
+            <!-- Error Message -->
+
+            {% if error %}
+
+                <div class="error">
+                    {{ error }}
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+        
+<!-- Prediction Result -->
+
+<div class="card prediction-result-card">
+
+    <h2>🚍 Crowd Prediction Results</h2>
+
+    {% if prediction is defined and prediction is not none %}
+
+        <div class="result">
+
+            <p class="result-label">Expected Passenger Count</p>
+
+            <div class="passengers">
+                {{ prediction }}
+            </div>
+
+            <p class="result-label">Predicted Crowd Level</p>
+
+            <div class="level
+                {% if crowd_level == 'Low' %}low
+                {% elif crowd_level == 'Moderate' %}moderate
+                {% elif crowd_level == 'High' %}high
+                {% else %}very-high{% endif %}">
+
+                {{ crowd_level }}
+
+            </div>
+
+            {% if recommendation %}
+                <div class="recommendation">
+                    <h3>💡 Travel Recommendation</h3>
+                    <p>{{ recommendation }}</p>
+                </div>
+            {% endif %}
+
+            <p class="prediction-note">
+                ✨ Prediction generated successfully using CrowdSense AI.
+            </p>
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-result">
+            <p>🚌 Enter your bus stop, day and time to see the crowd prediction.</p>
+        </div>
+
+    {% endif %}
+
+</div>
+</div>
+
+
+    <!-- Passenger Prediction Graph -->
+
+    <div class="card chart-card">
+
+        <h2>📈 Passenger Prediction Graph</h2>
+
+        <p>
+            Comparison of passenger counts from previous predictions.
+        </p>
+
+        <div class="chart-container">
+
+            <!-- Graph data is passed through HTML attributes -->
+
+            <canvas
+                id="crowdChart"
+                data-labels='{{ chart_labels | tojson | forceescape }}'
+                data-values='{{ chart_values | tojson | forceescape }}'>
+            </canvas>
+
+        </div>
+
+    </div>
+
+<!-- Hyderabad Bus Stop Map -->
+
+<div id="map-section" style="background:white; padding:25px; border-radius:15px; margin:25px 0; box-shadow:0 4px 15px rgba(0,0,0,0.08);">
+    <h2>🗺️ Hyderabad Bus Stop Locations</h2>
+
+    <p>Explore the locations of the four bus stops supported by CrowdSense.</p>
+
+    <div id="crowd-map"
+         style="height:420px; width:100%; border-radius:12px;">
+    </div>
+
+</div>
+
+<!-- Passenger Crowd Feedback Form -->
+
+<div id="feedback" class="card" style="padding:25px; margin:25px 0;">
+
+    <h2>📝 Passenger Crowd Feedback</h2>
+
+    <p>Report the actual crowd you observe at a bus stop.</p>
+
+    <form action="/submit_feedback" method="POST">
+
+        <label>Bus Stop Name</label>
+
+        <select name="stop_name" required>
+            <option value="">Select Bus Stop</option>
+
+            {% for stop in bus_stops %}
+                <option value="{{ stop }}">{{ stop }}</option>
+            {% endfor %}
+
+        </select>
+
+        <br><br>
+
+        <label>Select Day</label>
+
+        <select name="day" required>
+            <option value="">Choose Day</option>
+            <option value="Monday">Monday</option>
+            <option value="Tuesday">Tuesday</option>
+            <option value="Wednesday">Wednesday</option>
+            <option value="Thursday">Thursday</option>
+            <option value="Friday">Friday</option>
+            <option value="Saturday">Saturday</option>
+            <option value="Sunday">Sunday</option>
+        </select>
+
+        <br><br>
+
+        <label>Time (0–23 hours)</label>
+
+        <input type="number"
+               name="time"
+               min="0"
+               max="23"
+               placeholder="Example: 8"
+               required>
+
+        <br><br>
+
+        <label>Actual Passenger Count</label>
+
+        <input type="number"
+               name="passengers"
+               min="0"
+               placeholder="Example: 100"
+               required>
+
+        <br><br>
+
+        <button type="submit">
+            Submit Crowd Feedback
+        </button>
+
+    </form>
+
+</div>
+
+<!-- Passenger Feedback History -->
+
+<div class="card" style="padding:25px; margin:25px 0;">
+
+    <h2>📋 Passenger Feedback History</h2>
+
+    <p>Recently submitted crowd observations</p>
+
+    {% if feedback_history %}
+
+    <div style="overflow-x:auto;">
+
+        <table style="width:100%; border-collapse:collapse;">
+
+            <thead>
+                <tr style="background:#1769aa; color:white;">
+                    <th style="padding:12px;">Bus Stop</th>
+                    <th style="padding:12px;">Day</th>
+                    <th style="padding:12px;">Time</th>
+                    <th style="padding:12px;">Passengers</th>
+                    <th style="padding:12px;">Crowd Level</th>
+                    <th style="padding:12px;">Reported At</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for item in feedback_history %}
+
+                <tr style="text-align:center; border-bottom:1px solid #ddd;">
+
+                    <td style="padding:12px;">
+                        {{ item['stop_name'] }}
+                    </td>
+
+                    <td style="padding:12px;">
+                        {{ item['day'] }}
+                    </td>
+
+                    <td style="padding:12px;">
+                        {{ item['time'] }}:00
+                    </td>
+
+                    <td style="padding:12px;">
+                        {{ item['passengers'] }}
+                    </td>
+
+                    <td style="padding:12px;">
+                        {{ item['crowd_level'] }}
+                    </td>
+
+                    <td style="padding:12px;">
+                        {{ item['reported_at'] }}
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+        <p>No passenger feedback submitted yet.</p>
+
+    {% endif %}
+
+</div>
+
+
+
+
+
+    <!-- Prediction History -->
+
+    <div id="history" class="card history-card">
+
+        <h2>📊 Prediction History</h2>
+
+<p>Previously generated crowd predictions</p>
+
+<a href="/download" class="download-btn">
+    ⬇ Download Prediction History
+</a>
+
+<table>
+
+            <thead>
+
+                <tr>
+
+                    <th>ID</th>
+                    <th>Bus Stop</th>
+                    <th>Day</th>
+                    <th>Time</th>
+                    <th>Passengers</th>
+                    <th>Crowd Level</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for item in history %}
+
+                <tr>
+
+                    <td>{{ item.id }}</td>
+
+                    <td>{{ item.stop_name }}</td>
+
+                    <td>{{ item.day }}</td>
+
+                    <td>{{ item.time }}:00</td>
+
+                    <td>{{ item.passengers }}</td>
+
+                    <td>
+
+                        <span class="table-level
+                        {% if item.crowd_level == 'Low' %}low
+                        {% elif item.crowd_level == 'Moderate' %}moderate
+                        {% elif item.crowd_level == 'High' %}high
+                        {% else %}very-high{% endif %}">
+
+                            {{ item.crowd_level }}
+
+                        </span>
+
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+
+                    <td colspan="6" style="text-align:center;">
+
+                        No predictions available yet.
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+<footer>
+
+    CrowdSense | Smart Public Transport Crowd Prediction System
+
+    <p>AI-Based Public Transport Crowd Prediction</p>
+
+</footer>
+
+
+<!-- JavaScript -->
+
+<script>
+
+// =================================
+// DIGITAL CLOCK
+// =================================
+
+function updateClock() {
+
+    document.getElementById("clock").innerText =
+        new Date().toLocaleTimeString();
+
+}
+
+updateClock();
+
+setInterval(updateClock, 1000);
+
+
+// =================================
+// GET GRAPH DATA FROM HTML
+// =================================
+
+const ctx = document.getElementById("crowdChart");
+
+const labels = JSON.parse(
+    ctx.dataset.labels || "[]"
+);
+
+const values = JSON.parse(
+    ctx.dataset.values || "[]"
+);
+
+
+// =================================
+// CREATE PASSENGER PREDICTION GRAPH
+// =================================
+
+
+new Chart(ctx, {
+
+    type: "bar",
+
+    data: {
+
+        labels: labels,
+
+        datasets: [{
+
+            label: "Average Passengers",
+
+            data: values,
+
+            backgroundColor: [
+                "rgba(23, 105, 170, 0.8)",
+                "rgba(142, 68, 173, 0.8)",
+                "rgba(46, 139, 87, 0.8)",
+                "rgba(230, 126, 34, 0.8)"
+            ],
+
+            borderColor: [
+                "#1769aa",
+                "#8e44ad",
+                "#2e8b57",
+                "#e67e22"
+            ],
+
+            borderWidth: 1,
+            borderRadius: 8
+
+        }]
+
+    },
+
+    options: {
+
+        responsive: true,
+        maintainAspectRatio: false,
+
+        plugins: {
+
+            legend: {
+                display: false
+            },
+
+            title: {
+
+                display: true,
+
+                text: "Average Predicted Passengers by Bus Stop",
+
+                font: {
+                    size: 16
+                }
+
+            },
+
+            tooltip: {
+
+                callbacks: {
+
+                    label: function(context) {
+
+                        return "Average Passengers: " +
+                               context.parsed.y;
+
+                    }
+
+                }
+
+            }
+
+        },
+
+        scales: {
+
+            y: {
+
+                beginAtZero: true,
+
+                title: {
+
+                    display: true,
+
+                    text: "Average Predicted Passengers"
+
+                }
+
+            },
+
+            x: {
+
+                title: {
+
+                    display: true,
+
+                    text: "Bus Stop Name"
+
+                }
+
+            }
+
+        }
+
+    }
+
+});
+
+</script>
+
+<!-- Leaflet Map JavaScript -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+crossorigin=""></script>
+
+<script>
+
+    // Create the Hyderabad map
+    var crowdMap = L.map('crowd-map');
+
+    // Load OpenStreetMap
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(crowdMap);
+
+    // Four bus stop locations
+    var busStops = [
+        {
+            name: "Ameerpet",
+            coordinates: [17.4375, 78.4483]
+        },
+        {
+            name: "Kukatpally",
+            coordinates: [17.48364, 78.41313]
+},
+        {
+            name: "Miyapur",
+            coordinates: [17.49816, 78.35676]
+        },
+        {
+            name: "Secunderabad",
+            coordinates: [17.432, 78.487]
+        }
+    ];
+
+    var markers = [];
+
+    // Display markers on the map
+    busStops.forEach(function(stop) {
+
+        var marker = L.marker(stop.coordinates)
+            .addTo(crowdMap);
+
+        marker.bindPopup(
+            "<b>" + stop.name + "</b><br>CrowdSense Bus Stop Area"
+        );
+
+        markers.push(marker);
+
+    });
+
+    // Automatically fit all four markers
+    var markerGroup = L.featureGroup(markers);
+
+    crowdMap.fitBounds(markerGroup.getBounds().pad(0.15));
+
+</script>
+
+
+</body>
+
+</html>
